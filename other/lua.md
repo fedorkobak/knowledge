@@ -71,6 +71,15 @@ Hello!	Lua2
 Lua offers the `table` datatype to store data. This object can represent both
 sequences and mappings.
 
+Few important concepts assocaited with lua table:
+
+- The expressions that create tables called **constructors**. Generally this is
+an expresssion of form `table_name = {<definition of the attributes>}`.
+- Table can contain both numberic and string **indeces**.
+- A **sequence** is a table with inidices from 1-st to n-th, where (n+1)-th takes
+  the empty value (`nil`). The sequences have a lot of usefull properties associated
+  with starndard library functions.
+
 Check more details in the specific [tables](lua/tables.md) page.
 
 ---
