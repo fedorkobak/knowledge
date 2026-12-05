@@ -21,12 +21,44 @@ The set of elements with positive integer indices from 1 to given n without hole
 is called - sequence. In lua sequences have a lot of usefull properties which
 are considered in this section.
 
-- `table.insert`: to add the element.
-- `table.remove`: to remove the element.
+- Methods of the [table](https://luadocs.com/docs/functions/table) package dedicated for the processing sequences:
+  - `table.insert`: to add the element.
+  - `table.remove`: to remove the element.
+  - `table.move`: to move elements from the given range to the specified
+    possition (in any table).
 - `#<table_name>`: to get the length of list elements in table.
 - `iparis`: function iterates only over list elements
 
 Check more in the [corresponding page](tables/sequences.md).
+
+### `table.move`
+
+The [`table.move`](https://luadocs.com/docs/functions/table/move) function the most confusing one from the `table` package.
+
+This function moves elements inside table or between tables.
+
+---
+
+The following code shows an example of using the `table.move` function to move
+elements from 1-st to 2-nd, to the third position.
+
+```lua
+sequence = {'one', 'two', 'three', 'four'}
+
+table.move(sequence, 1, 2, 3)
+for k, v in ipairs(sequence) do
+    io.write(v, ' ')
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+one two one two 
+```
+<!-- md-runner-output:end -->
+
+The result is that `three` is replaced with the first element of the moving
+range and `four` with the second.
 
 ## Methods
 
