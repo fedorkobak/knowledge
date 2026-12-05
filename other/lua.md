@@ -71,7 +71,7 @@ Hello!	Lua2
 Lua offers the `table` datatype to store data. This object can represent both
 sequences and mappings.
 
-Check more details in the specific [tables](lua/tables.ipynb) page.
+Check more details in the specific [tables](lua/tables.md) page.
 
 ---
 
