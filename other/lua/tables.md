@@ -15,6 +15,13 @@
 The table is the only datastructure available in lua. You are supposed to use
 it to build all kind of abstractions, from sequences to inherited classes.
 
+As tables can represent different data structures, it is important not to get
+confused by the **terminology**:
+
+- **list**: is a set of of elements represented with numeric indices inside table.
+- **sequence**: is subset of list with indices from $1$ to $n$ and each $i$-th
+  elemnt doesn't take value `nil` (not a hole).
+
 ## Sequences
 
 The set of elements with positive integer indices from 1 to given n without holes
