@@ -31,35 +31,6 @@ are considered in this section.
 
 Check more in the [corresponding page](tables/sequences.md).
 
-### `table.move`
-
-The [`table.move`](https://luadocs.com/docs/functions/table/move) function the most confusing one from the `table` package.
-
-This function moves elements inside table or between tables.
-
----
-
-The following code shows an example of using the `table.move` function to move
-elements from 1-st to 2-nd, to the third position.
-
-```lua
-sequence = {'one', 'two', 'three', 'four'}
-
-table.move(sequence, 1, 2, 3)
-for k, v in ipairs(sequence) do
-    io.write(v, ' ')
-end
-```
-
-<!-- md-runner-output:start -->
-```text
-one two one two 
-```
-<!-- md-runner-output:end -->
-
-The result is that `three` is replaced with the first element of the moving
-range and `four` with the second.
-
 ## Methods
 
 There is no such thing as a 'method' in lua. However, you can store functions in
