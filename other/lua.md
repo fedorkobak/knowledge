@@ -27,7 +27,7 @@ The official [lua manual](https://www.lua.org/manual/5.5/).
 ## Functions
 
 The functions in lua are really intuitive. However, there are some important
-details to be aware of. Check the [Functions](lua/functions.ipynb) page.
+details to be aware of. Check the [Functions](lua/functions.md) page.
 
 ---
 
