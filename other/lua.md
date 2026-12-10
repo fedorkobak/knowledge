@@ -293,6 +293,8 @@ The following talbe show the most essential functions of the lua standard librar
 | `require`  | Loads and returns a module, caching it for future use.                                  |
 | `error`    | Raises an error and stops normal execution unless caught by `pcall` or `xpcall`.        |
 
+Check some examples in the [Standard library](lua/standard_library.md) page.
+
 ## Modules
 
 The important builtin facilities to manupulate with modules:
