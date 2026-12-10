@@ -15,11 +15,13 @@
 The functions in Lua are very similar to those in the other programming languages.
 However, this page considers some features that could be a bit surprising.
 
-## Variable arguments
+## Variadic
 
 To define a function that takes an optional number of elements specify the `...`
 as the last argument. In the body of function refer to it using `...`. The values
 could be unpacked or turned into the table.
+
+Function that have `...` defined in the list of arguments called **variadic**.
 
 ---
 
