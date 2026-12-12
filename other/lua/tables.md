@@ -38,6 +38,66 @@ are considered in this section.
 
 Check more in the [corresponding page](tables/sequences.md).
 
+## Copy table
+
+To copy the table in lua there is no embeded functions. There are few trics that
+partially complete this purpose:
+
+---
+
+The following code creates the `original` table that would be used as example:
+```lua
+original = {1, 2, [4] = 3, foo = 'bar'}
+print(original)
+new_reference = original
+print(new_reference)
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128caf6d0
+table: 0x57a128caf6d0
+
+```
+<!-- md-runner-output:end -->
+
+Obviously the simple `=` operator doesn't creates a new table, this is another
+referenced to the same object.
+
+A good way to copy sequences is apply `table.unpack` method to the original table
+and wrap the output in newly created table:
+
+```lua
+copy1 = {table.unpack(original)}
+print(copy1)
+print(table.unpack(copy1))
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128caf9f0
+1	2
+
+```
+<!-- md-runner-output:end -->
+
+The same idea could be implemented through have `table.move` function:
+
+```lua
+copy2 = table.move(original, 1, #original, 1, {})
+print(copy2)
+print(table.unpack(copy2))
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128cadda0
+1	2
+
+```
+<!-- md-runner-output:end -->
+
+
 ## Methods
 
 There is no such thing as a 'method' in lua. However, you can store functions in
