@@ -427,7 +427,7 @@ end
 ```
 <!-- md-runner-output:end -->
 
-## Standard libraries
+## Standard library
 
 The standard libraries included with the lua programming language are listed and
 described in the section [The Standard Libraries](https://www.lua.org/manual/5.4/manual.html#6) of the official lua manual.
@@ -446,6 +446,8 @@ The list with short description:
 | io        | File input and output                                  |
 | os        | Operating system facilities                            |
 | debug     | Debugging Lua programs                                 |
+
+For more examples and description check the [specific page](lua/standard_library.md).
 
 ---
 

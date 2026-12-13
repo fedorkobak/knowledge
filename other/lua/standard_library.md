@@ -15,6 +15,75 @@
 
 This page considers the facilities available in Lua standard library.
 
+## Input/Otput
+
+The `io` library provides facilities for working with streams. The stream is a
+reference to a file within a program. You can create your own streams.
+
+There are 3 standard streams: stdout, stderr and stdin. These refer to the file
+the system created to interact with the process.
+
+Check more in the corresponding [io](https://luadocs.com/docs/functions/io) page of the docs.
+
+Important entities of the library:
+
+- `file`: the special kind of object that represents a file descriptor, and
+  allows to manipulate the associated stream. It have the set of methods that
+  allows to manipulate with corresponding file.
+- `io.open` creates a file handler.
+- There is a convept of the current streams, and corresponding set of facilities
+  to manipulate with them:
+  - `io.input`, `io.output` depending on arguments allow different manipulations
+  with current streams.
+  - `io.read`, `io.write` shortcuts for reading/writing to the current stream.
+
+---
+
+Consider few examples that discover the ideas of the `io` library.
+
+The following code creates the file and shows that it is a specific kind of object:
+
+```lua
+handler, err = io.open('/tmp/test_file', 'w')
+print(handler)
+```
+
+<!-- md-runner-output:start -->
+```text
+file (0x605d0e0f2630)
+
+```
+<!-- md-runner-output:end -->
+
+The `io.input` and `io.output` functions called without arguments return the
+file descriptors for the current input and output streams.
+
+```lua
+print(io.input(), io.output())
+```
+
+<!-- md-runner-output:start -->
+```text
+file (0x791d680038e0)	file (0x791d680045c0)
+
+```
+<!-- md-runner-output:end -->
+
+Which is the same kind of object as the file descriptor representing a regular file.
+
+For example, writing to an object returned by the `io.output` will result in text
+being printed:
+
+```lua
+io.output():write("hello")
+```
+
+<!-- md-runner-output:start -->
+```text
+hello
+```
+<!-- md-runner-output:end -->
+
 ## pack/unpack
 
 The `table.pack` function transforms the set of the arguments into a table.
