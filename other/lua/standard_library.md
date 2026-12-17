@@ -23,7 +23,10 @@ reference to a file within a program. You can create your own streams.
 There are 3 standard streams: stdout, stderr and stdin. These refer to the file
 the system created to interact with the process.
 
-Check more in the corresponding [io](https://luadocs.com/docs/functions/io) page of the docs.
+Check more in:
+
+- Corresponding [io](https://luadocs.com/docs/functions/io) page of the docs.
+- The specific [page](standard_library/input_output.md) page.
 
 Important entities of the library:
 
