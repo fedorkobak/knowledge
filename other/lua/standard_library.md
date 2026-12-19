@@ -30,10 +30,10 @@ Check more in:
 
 Important entities of the library:
 
-- `file`: the special kind of object that represents a file descriptor, and
+- `file`: the special kind of object that represents a file handle, and
   allows to manipulate the associated stream. It have the set of methods that
   allows to manipulate with corresponding file.
-- `io.open` creates a file handler.
+- `io.open` creates a file handle.
 - There is a convept of the current streams, and corresponding set of facilities
   to manipulate with them:
   - `io.input`, `io.output` depending on arguments allow different manipulations
@@ -47,13 +47,13 @@ Consider few examples that discover the ideas of the `io` library.
 The following code creates the file and shows that it is a specific kind of object:
 
 ```lua
-handler, err = io.open('/tmp/test_file', 'w')
-print(handler)
+handle, err = io.open('/tmp/test_file', 'w')
+print(handle)
 ```
 
 <!-- md-runner-output:start -->
 ```text
-file (0x605d0e0f2630)
+file (0x587599a02630)
 
 ```
 <!-- md-runner-output:end -->
@@ -72,7 +72,7 @@ file (0x791d680038e0)	file (0x791d680045c0)
 ```
 <!-- md-runner-output:end -->
 
-Which is the same kind of object as the file descriptor representing a regular file.
+Which is the same kind of object as the file handle representing a regular file.
 
 For example, writing to an object returned by the `io.output` will result in text
 being printed:

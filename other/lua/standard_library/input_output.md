@@ -38,7 +38,7 @@ standard output
 ```
 <!-- md-runner-output:end -->
 
-The next shows that the `io.stdin` object is a standard lua file hundler:
+The next shows that the `io.stdin` object is a standard lua file hundle:
 
 ```lua
 print(io.stdin)
@@ -53,11 +53,11 @@ file (0x7a4efcc038e0)
 
 ## Buffering
 
-To optimize the file handlers in Lua, buffering is supported. This allows
+To optimize the file handles in Lua, buffering is supported. This allows
 information to be stored in the program's runtime memory before being pushed
 to the stream/file.
 
-Two methods regularte the behaviour of the buffering in file hanler:
+Two methods regularte the behaviour of the buffering in file handle:
 
 - `flash` allows to publish all bufferent information.
 - `setvbuf` method regulates the properties of the buffer.
