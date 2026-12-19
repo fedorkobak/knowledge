@@ -30,7 +30,8 @@ The following functions are related:
 - `file:lines` `io.lines` returns iterator that for each iteration returns next
   line of the stream. Iterates until EOF sign.
 
-**Note** if reading from `stdin` you can produce EOF with 'ctrl-D' shortcut of terminal.
+**Note** if reading from `stdin` you can produce EOF with 'ctrl-D' shortcut of
+linux terminal.
 
 ### Number format
 
@@ -78,6 +79,35 @@ number	123
 <!-- md-runner-output:end -->
 
 Returns the value in number format.
+
+## Write
+
+The `fule:write(val1, [val2, ...])` is a method that publishes information to
+a stream.
+
+The `io.write` is shortcut for `io.input():write` - puts the information to the
+current default stream.
+
+---
+
+The following examples how to print the values of a table to stdoutk, with each
+element on new line.
+
+```lua
+print_it = {'value1', 'value2', 'value3'}
+for _, v in ipairs(print_it) do
+    io.write(v, '\n')
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+value1
+value2
+value3
+
+```
+<!-- md-runner-output:end -->
 
 ## Standard streams
 
