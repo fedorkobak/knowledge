@@ -53,14 +53,57 @@ file (0x7a4efcc038e0)
 
 ## Buffering
 
+To optimize the file handlers in Lua, buffering is supported. This allows
+information to be stored in the program's runtime memory before being pushed
+to the stream/file.
+
+Two methods regularte the behaviour of the buffering in file hanler:
+
+- `flash` allows to publish all bufferent information.
+- `setvbuf` method regulates the properties of the buffer.
+
 ---
+
+Consider the example that shows how buffering works. The following code creates
+the `write_file` and writes some information to it:
+
 ```lua
-io.stdout:write('value')
+write_file = io.open('/tmp/some_file', 'w')
+write_file:write('some input')
+```
+
+Attempting to read from this file immediately returns an empty output:
+
+```lua
+read_file = io.open('/tmp/some_file', 'r')
+print(read_file:read('a'))
 ```
 
 <!-- md-runner-output:start -->
 ```text
-value
+
+
 ```
 <!-- md-runner-output:end -->
 
+This heppened because some of the output is held in the buffer rather than being
+written to the file. The following example forces `write_file` handler to put information
+from the buffer to destination file, and then reads information from the
+`read_file` handler:
+
+```lua
+write_file:flush()
+print(read_file:read('a'))
+
+write_file:close()
+read_file:close()
+```
+
+<!-- md-runner-output:start -->
+```text
+some input
+
+```
+<!-- md-runner-output:end -->
+
+As the result the infromation 'written' earlier appers in the file.
