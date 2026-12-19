@@ -16,6 +16,69 @@
 This section considers built-in `io` Lua library. This library enables interaction
 with the system by allowing data to be read from and written to it.
 
+## Read
+
+The following functions are related:
+
+- `file:read()`, `io.read` general functions for reading stream. As argument
+  specify format:
+  - 'a' for reading stream until EOF.
+  - 'l' for reading next line.
+  - 'L' for reading next lune but saving `\n` symbol.
+  - 'n' for reading the number that can be parsed from the curren cursor position.
+  - `number` to read specific number of bytes from stream.
+- `file:lines` `io.lines` returns iterator that for each iteration returns next
+  line of the stream. Iterates until EOF sign.
+
+**Note** if reading from `stdin` you can produce EOF with 'ctrl-D' shortcut of terminal.
+
+### Number format
+
+---
+
+The following examples show the difference in behaviour for a specified number
+of bytes and "n" format.
+
+Writing to temp file some numbers:
+
+```lua
+file = io.tmpfile()
+file:write('123 12 34')
+```
+
+The `file:read(5)` reads the next 5 symbols from the cusor, and return them as a
+string:
+
+```lua
+file:seek('set')
+bytes_read = file:read(5)
+print(type(bytes_read), bytes_read)
+```
+
+<!-- md-runner-output:start -->
+```text
+string	123 1
+
+```
+<!-- md-runner-output:end -->
+
+Reading the the same file with number format:
+
+```lua
+file:seek('set')
+bytes_read = file:read('n')
+print(type(bytes_read), bytes_read)
+```
+
+<!-- md-runner-output:start -->
+```text
+number	123
+
+```
+<!-- md-runner-output:end -->
+
+Returns the value in number format.
+
 ## Standard streams
 
 There are special objects that represent `stdout`, `stdin` and `stderr` of the
