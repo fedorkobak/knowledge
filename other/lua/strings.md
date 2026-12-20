@@ -166,6 +166,35 @@ s
 ```
 <!-- md-runner-output:end -->
 
+## Concatenation
+
+There is dedicated operator for concatenation of strings: `..`.
+
+But a really popular task when working with strings the concatenation of the
+all elements of a sequence stored in a table. for this the function
+[`table.concat (list [, sep [, i [, j]]])`](https://www.lua.org/manual/5.4/manual.html#pdf-table.concat) is used. Where:
+
+- `list`: list to concatenate.
+- `sep`: separator of the elements (no separator by default).
+- `i`,`j`: determine the range of the elements to concatenate.
+
+---
+
+The following code shows how the usage of the `talbe.concat` function is used:
+
+```lua
+tab = {'ingored', 1, 'hello', 2, 'world', 'ignored'}
+val = table.concat(tab, ' !-! ', 2, #tab - 1)
+print(val)
+```
+
+<!-- md-runner-output:start -->
+```text
+1 !-! hello !-! 2 !-! world
+
+```
+<!-- md-runner-output:end -->
+
 ## Unicode
 
 One of the most significant details of the implmentatioin of strings in Lua is
