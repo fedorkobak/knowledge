@@ -245,7 +245,6 @@ oops is long
 
 And the tabstop have pretty predictable behaviour:
 
-
 ```bash
 printf '\tval1\n\t\tval2'
 ```
@@ -268,3 +267,29 @@ printf 'val\vval2'
 val
    val2
 ```
+
+### Representation in memory
+
+Although the characters in the literal representation of the escape characters
+are written as two characters, they occupy only one byte in memory - ASCII contains
+specuial symbols for them.
+
+---
+
+The following command saves 4 escape characters to the file and displays the
+file's byte sequence:
+
+```bash
+printf '\n\b\n\t' > /tmp/file
+xxd -g 1 /tmp/file
+```
+
+<!-- md-runner-output:start -->
+```text
+00000000: 0a 08 0a 09                                      ....
+
+```
+<!-- md-runner-output:end -->
+
+The literal in save command dates 8 characters, but in the byte representation
+that takes only 4.
