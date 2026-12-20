@@ -1,6 +1,6 @@
 <!-- md-runner
 {
-  "executors": {
+    "executors": {
     "lua": {
       "module": "md_runner.executors.lua",
       "params": {
@@ -27,7 +27,7 @@ The official [lua manual](https://www.lua.org/manual/5.5/).
 ## Functions
 
 The functions in lua are really intuitive. However, there are some important
-details to be aware of. Check the [Functions](lua/functions.ipynb) page.
+details to be aware of. Check the [Functions](lua/functions.md) page.
 
 ---
 
@@ -71,7 +71,16 @@ Hello!	Lua2
 Lua offers the `table` datatype to store data. This object can represent both
 sequences and mappings.
 
-Check more details in the specific [tables](lua/tables.ipynb) page.
+Few important concepts assocaited with lua table:
+
+- The expressions that create tables called **constructors**. Generally this is
+an expresssion of form `table_name = {<definition of the attributes>}`.
+- Table can contain both numberic and string **indeces**.
+- A **sequence** is a table with inidices from 1-st to n-th, where (n+1)-th takes
+  the empty value (`nil`). The sequences have a lot of usefull properties associated
+  with starndard library functions.
+
+Check more details in the specific [tables](lua/tables.md) page.
 
 ---
 
@@ -284,6 +293,8 @@ The following talbe show the most essential functions of the lua standard librar
 | `require`  | Loads and returns a module, caching it for future use.                                  |
 | `error`    | Raises an error and stops normal execution unless caught by `pcall` or `xpcall`.        |
 
+Check some examples in the [Standard library](lua/standard_library.md) page.
+
 ## Modules
 
 The important builtin facilities to manupulate with modules:
@@ -416,7 +427,7 @@ end
 ```
 <!-- md-runner-output:end -->
 
-## Standard libraries
+## Standard library
 
 The standard libraries included with the lua programming language are listed and
 described in the section [The Standard Libraries](https://www.lua.org/manual/5.4/manual.html#6) of the official lua manual.
@@ -435,6 +446,8 @@ The list with short description:
 | io        | File input and output                                  |
 | os        | Operating system facilities                            |
 | debug     | Debugging Lua programs                                 |
+
+For more examples and description check the [specific page](lua/standard_library.md).
 
 ---
 

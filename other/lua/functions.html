@@ -599,6 +599,10 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="modules.html">Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="strings.html">Strings</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="standard_library.html">Standard library</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="standard_library/input_output.html">Input/Output</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../dbt.html">DBT</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -683,7 +687,7 @@
       
       
       
-      <li><a href="../../_sources/other/lua/functions.ipynb" target="_blank"
+      <li><a href="../../_sources/other/lua/functions.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -693,7 +697,7 @@
 <span class="btn__icon-container">
   <i class="fas fa-file"></i>
   </span>
-<span class="btn__text-container">.ipynb</span>
+<span class="btn__text-container">.md</span>
 </a>
 </li>
       
@@ -777,7 +781,7 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-arguments">Variable arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variadic">Variadic</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-parameters">Default parameters</a></li>
 </ul>
             </nav>
@@ -790,16 +794,31 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="functions">
+  <!-- md-runner
+{
+  "executors": {
+    "lua": {
+      "module": "md_runner.executors.lua",
+      "params": {
+        "lua": "lua"
+      }
+    }
+  }
+}
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="functions">
 <h1>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h1>
-<p>The functions in Lua are very similar to those in the other programming languages. However, this page considers some features that could be a bit surprising.</p>
-<section id="variable-arguments">
-<h2>Variable arguments<a class="headerlink" href="#variable-arguments" title="Link to this heading">#</a></h2>
-<p>To define a function that takes an optional number of elements specify the <code class="docutils literal notranslate"><span class="pre">...</span></code> as the last argument. In the body of function refer to it using <code class="docutils literal notranslate"><span class="pre">...</span></code>. The values could be unpacked or turned into the table.</p>
+<p>The functions in Lua are very similar to those in the other programming languages.
+However, this page considers some features that could be a bit surprising.</p>
+<section id="variadic">
+<h2>Variadic<a class="headerlink" href="#variadic" title="Link to this heading">#</a></h2>
+<p>To define a function that takes an optional number of elements specify the <code class="docutils literal notranslate"><span class="pre">...</span></code>
+as the last argument. In the body of function refer to it using <code class="docutils literal notranslate"><span class="pre">...</span></code>. The values
+could be unpacked or turned into the table.</p>
+<p>Function that have <code class="docutils literal notranslate"><span class="pre">...</span></code> defined in the list of arguments called <strong>variadic</strong>.</p>
 <hr class="docutils" />
-<p>The following cell shows examples of how variable arguments can be defined and used inside a function:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<p>The following cell shows examples of how variable arguments can be defined and
+used inside a function:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">function</span><span class="w"> </span><span class="nf">example_function</span><span class="p">(...)</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(...)</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">({...})</span>
@@ -810,18 +829,14 @@ document.write(`
 <span class="nf">example_function</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;string literal&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10 20 string literal
-{ 10, 20, string literal }
-10 20
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>10	20	string literal
+table: 0x5c1911f41c80
+10	20
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
 <p>Here is an example of variable arguments being mixed with regular arguments:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">function</span><span class="w"> </span><span class="nf">example_function</span><span class="p">(</span><span class="nv">a</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nv">a</span><span class="p">)</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span>
@@ -831,24 +846,23 @@ document.write(`
 <span class="nf">example_function</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;some extra&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;second extra&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>10
 20
-some extra second extra
+some extra	second extra
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
 </section>
 <section id="default-parameters">
 <h2>Default parameters<a class="headerlink" href="#default-parameters" title="Link to this heading">#</a></h2>
-<p>Lua <strong>does not have</strong> any special tools for defining the some arguments with default values.</p>
-<p>However, there is a common workaround: check the function table to see if there are key-value pair exists and, it not, specify the default value.</p>
+<p>Lua <strong>does not have</strong> any special tools for defining the some arguments with
+default values.</p>
+<p>However, there is a common workaround: check the function table to see if there
+are key-value pair exists and, it not, specify the default value.</p>
 <hr class="docutils" />
-<p>The following cell defines the <code class="docutils literal notranslate"><span class="pre">default_param_examp</span></code> function, which demonstrates how the default values are processed within the function:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<p>The following cell defines the <code class="docutils literal notranslate"><span class="pre">default_param_examp</span></code> function, which demonstrates
+how the default values are processed within the function:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">function</span><span class="w"> </span><span class="nf">default_param_examp</span><span class="p">(</span><span class="nv">opts</span><span class="p">)</span>
 <span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">opts</span><span class="p">.</span><span class="py">default</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span>
 <span class="w">        </span><span class="nv">opts</span><span class="p">.</span><span class="py">default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
@@ -856,16 +870,15 @@ some extra second extra
 <span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">opts</span><span class="p">.</span><span class="py">obligatory</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">opts</span><span class="p">.</span><span class="py">default</span>
 <span class="kr">end</span>
 
-<span class="nv">default_param_examp</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">obligatory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+<span class="nv">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">default_param_examp</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">obligatory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nv">out</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>17
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>17
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
 </section>
 </section>
 
@@ -878,16 +891,16 @@ some extra second extra
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "xlua"
+            mode: "python"
         },
         kernelOptions: {
-            name: "xlua",
+            name: "python3",
             path: "./other/lua"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'xlua'</script>
+    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -933,7 +946,7 @@ some extra second extra
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-arguments">Variable arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variadic">Variadic</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-parameters">Default parameters</a></li>
 </ul>
   </nav></div>

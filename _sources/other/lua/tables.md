@@ -15,18 +15,88 @@
 The table is the only datastructure available in lua. You are supposed to use
 it to build all kind of abstractions, from sequences to inherited classes.
 
+As tables can represent different data structures, it is important not to get
+confused by the **terminology**:
+
+- **list**: is a set of of elements represented with numeric indices inside table.
+- **sequence**: is subset of list with indices from $1$ to $n$ and each $i$-th
+  elemnt doesn't take value `nil` (not a hole).
+
 ## Sequences
 
 The set of elements with positive integer indices from 1 to given n without holes
 is called - sequence. In lua sequences have a lot of usefull properties which
 are considered in this section.
 
-- `table.insert`: to add the element.
-- `table.remove`: to remove the element.
+- Methods of the [table](https://luadocs.com/docs/functions/table) package dedicated for the processing sequences:
+  - `table.insert`: to add the element.
+  - `table.remove`: to remove the element.
+  - `table.move`: to move elements from the given range to the specified
+    possition (in any table).
 - `#<table_name>`: to get the length of list elements in table.
 - `iparis`: function iterates only over list elements
 
 Check more in the [corresponding page](tables/sequences.md).
+
+## Copy table
+
+To copy the table in lua there is no embeded functions. There are few trics that
+partially complete this purpose:
+
+---
+
+The following code creates the `original` table that would be used as example:
+```lua
+original = {1, 2, [4] = 3, foo = 'bar'}
+print(original)
+new_reference = original
+print(new_reference)
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128caf6d0
+table: 0x57a128caf6d0
+
+```
+<!-- md-runner-output:end -->
+
+Obviously the simple `=` operator doesn't creates a new table, this is another
+referenced to the same object.
+
+A good way to copy sequences is apply `table.unpack` method to the original table
+and wrap the output in newly created table:
+
+```lua
+copy1 = {table.unpack(original)}
+print(copy1)
+print(table.unpack(copy1))
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128caf9f0
+1	2
+
+```
+<!-- md-runner-output:end -->
+
+The same idea could be implemented through have `table.move` function:
+
+```lua
+copy2 = table.move(original, 1, #original, 1, {})
+print(copy2)
+print(table.unpack(copy2))
+```
+
+<!-- md-runner-output:start -->
+```text
+table: 0x57a128cadda0
+1	2
+
+```
+<!-- md-runner-output:end -->
+
 
 ## Methods
 

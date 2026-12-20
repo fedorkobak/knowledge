@@ -57,6 +57,8 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'other/lua';</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -599,6 +601,10 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="lua/modules.html">Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lua/strings.html">Strings</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="lua/standard_library.html">Standard library</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="lua/standard_library/input_output.html">Input/Output</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="dbt.html">DBT</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -786,7 +792,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string">String</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-library">Standard library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-libraries">Standard libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Standard library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreter">Interpreter</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli-arguments">CLI arguments</a></li>
 </ul>
@@ -804,7 +810,7 @@ document.write(`
                   
   <!-- md-runner
 {
-  "executors": {
+    "executors": {
     "lua": {
       "module": "md_runner.executors.lua",
       "params": {
@@ -861,7 +867,16 @@ the following example:</p>
 <h2>Tables<a class="headerlink" href="#tables" title="Link to this heading">#</a></h2>
 <p>Lua offers the <code class="docutils literal notranslate"><span class="pre">table</span></code> datatype to store data. This object can represent both
 sequences and mappings.</p>
-<p>Check more details in the specific <a class="reference internal" href="#lua/tables.ipynb"><span class="xref myst">tables</span></a> page.</p>
+<p>Few important concepts assocaited with lua table:</p>
+<ul class="simple">
+<li><p>The expressions that create tables called <strong>constructors</strong>. Generally this is
+an expresssion of form <code class="docutils literal notranslate"><span class="pre">table_name</span> <span class="pre">=</span> <span class="pre">{&lt;definition</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">attributes&gt;}</span></code>.</p></li>
+<li><p>Table can contain both numberic and string <strong>indeces</strong>.</p></li>
+<li><p>A <strong>sequence</strong> is a table with inidices from 1-st to n-th, where (n+1)-th takes
+the empty value (<code class="docutils literal notranslate"><span class="pre">nil</span></code>). The sequences have a lot of usefull properties associated
+with starndard library functions.</p></li>
+</ul>
+<p>Check more details in the specific <a class="reference internal" href="lua/tables.html"><span class="std std-doc">tables</span></a> page.</p>
 <hr class="docutils" />
 <p>The following cell defines the <code class="docutils literal notranslate"><span class="pre">table1</span></code> as table:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="nv">tab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -1016,7 +1031,7 @@ key1	value1
 </table>
 </div>
 <p>Check mode detailed explanation with some examples in the dedicated
-<a class="reference internal" href="lua/flow_control.html"><span class="std std-doc">Flow control</span></a> page.</p>
+<a class="reference internal" href="#lua/flow_control.ipynb"><span class="xref myst">Flow control</span></a> page.</p>
 </section>
 <section id="string">
 <h2>String<a class="headerlink" href="#string" title="Link to this heading">#</a></h2>
@@ -1095,6 +1110,7 @@ shows the length of the given string variable:</p>
 </tbody>
 </table>
 </div>
+<p>Check some examples in the <a class="reference internal" href="lua/standard_library.html"><span class="std std-doc">Standard library</span></a> page.</p>
 </section>
 <section id="modules">
 <h2>Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h2>
@@ -1199,8 +1215,8 @@ module-looking strategy simply by adding a new functions to this table:</p>
 </div>
 <!-- md-runner-output:end -->
 </section>
-<section id="standard-libraries">
-<h2>Standard libraries<a class="headerlink" href="#standard-libraries" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h2>Standard library<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <p>The standard libraries included with the lua programming language are listed and
 described in the section <a class="reference external" href="https://www.lua.org/manual/5.4/manual.html#6">The Standard Libraries</a> of the official lua manual.</p>
 <p>The list with short description:</p>
@@ -1244,6 +1260,7 @@ described in the section <a class="reference external" href="https://www.lua.org
 </tbody>
 </table>
 </div>
+<p>For more examples and description check the <a class="reference internal" href="lua/standard_library.html"><span class="std std-doc">specific page</span></a>.</p>
 <hr class="docutils" />
 <p>The following code uses the <code class="docutils literal notranslate"><span class="pre">math.abs</span></code> to find the absolute value of the number,
 and prints the result using the standard <code class="docutils literal notranslate"><span class="pre">print()</span></code> function:</p>
@@ -1382,7 +1399,7 @@ end
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string">String</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-library">Standard library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-libraries">Standard libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Standard library</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreter">Interpreter</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli-arguments">CLI arguments</a></li>
 </ul>

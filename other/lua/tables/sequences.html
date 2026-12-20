@@ -599,6 +599,10 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../modules.html">Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../strings.html">Strings</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../standard_library.html">Standard library</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../standard_library/input_output.html">Input/Output</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../dbt.html">DBT</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -780,6 +784,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#insert-remove">Insert/remove</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#length">Length</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#holes">Holes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-move"><code class="docutils literal notranslate"><span class="pre">table.move</span></code></a></li>
 </ul>
             </nav>
         </div>
@@ -947,6 +952,29 @@ considered as the element of the list:</p>
 </div>
 <!-- md-runner-output:end -->
 </section>
+<section id="table-move">
+<h2><code class="docutils literal notranslate"><span class="pre">table.move</span></code><a class="headerlink" href="#table-move" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://luadocs.com/docs/functions/table/move"><code class="docutils literal notranslate"><span class="pre">table.move</span></code></a> function the most confusing one from the <code class="docutils literal notranslate"><span class="pre">table</span></code> package.</p>
+<p>This function moves elements inside table or between tables.</p>
+<hr class="docutils" />
+<p>The following code shows an example of using the <code class="docutils literal notranslate"><span class="pre">table.move</span></code> function to move
+elements from 1-st to 2-nd, to the third position.</p>
+<div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s1">&#39;one&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;two&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;three&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;four&#39;</span><span class="p">}</span>
+
+<span class="nb">table.move</span><span class="p">(</span><span class="nv">sequence</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">sequence</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">    </span><span class="nb">io.write</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+<span class="kr">end</span>
+</pre></div>
+</div>
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>one two one two 
+</pre></div>
+</div>
+<!-- md-runner-output:end -->
+<p>The result is that <code class="docutils literal notranslate"><span class="pre">three</span></code> is replaced with the first element of the moving
+range and <code class="docutils literal notranslate"><span class="pre">four</span></code> with the second.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1016,6 +1044,7 @@ considered as the element of the list:</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#insert-remove">Insert/remove</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#length">Length</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#holes">Holes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-move"><code class="docutils literal notranslate"><span class="pre">table.move</span></code></a></li>
 </ul>
   </nav></div>
 

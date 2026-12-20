@@ -599,6 +599,10 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="modules.html">Modules</a></li>
 <li class="toctree-l2"><a class="reference internal" href="strings.html">Strings</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="standard_library.html">Standard library</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="standard_library/input_output.html">Input/Output</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../dbt.html">DBT</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -683,7 +687,7 @@
       
       
       
-      <li><a href="../../_sources/other/lua/flow_control.ipynb" target="_blank"
+      <li><a href="../../_sources/other/lua/flow_control.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -693,7 +697,7 @@
 <span class="btn__icon-container">
   <i class="fas fa-file"></i>
   </span>
-<span class="btn__text-container">.ipynb</span>
+<span class="btn__text-container">.md</span>
 </a>
 </li>
       
@@ -778,7 +782,10 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if">If</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loops">Loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cycles">Cycles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for">For</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -790,16 +797,28 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="flow-control">
+  <!-- md-runner
+{
+  "executors": {
+    "lua": {
+      "module": "md_runner.executors.lua",
+      "params": {
+        "lua": "lua"
+      }
+    }
+  }
+}
+-->
+<section class="tex2jax_ignore mathjax_ignore" id="flow-control">
 <h1>Flow control<a class="headerlink" href="#flow-control" title="Link to this heading">#</a></h1>
 <p>This section describes the flow control operatora available in lua.</p>
 <section id="if">
 <h2>If<a class="headerlink" href="#if" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">if</span></code> syntax is really intuitive. The only thing to know is that it interprets only <code class="docutils literal notranslate"><span class="pre">false</span></code> boolean and <code class="docutils literal notranslate"><span class="pre">nil</span></code> as false statements. The numbers <strong>0 and negatives are interpreted as a positived statement</strong>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">if</span></code> syntax is really intuitive. The only thing to know is that it interprets
+only <code class="docutils literal notranslate"><span class="pre">false</span></code> boolean and <code class="docutils literal notranslate"><span class="pre">nil</span></code> as false statements. The numbers
+<strong>0 and negatives are interpreted as a positived statement</strong>.</p>
 <hr class="docutils" />
 <p>The short code snipped that describes the idea:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no execution&quot;</span><span class="p">)</span>
 <span class="kr">elseif</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">then</span>
@@ -807,59 +826,67 @@ document.write(`
 <span class="kr">end</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>it will be executed
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>it will be executed
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
 </section>
-<section id="loops">
-<h2>Loops<a class="headerlink" href="#loops" title="Link to this heading">#</a></h2>
+<section id="cycles">
+<h2>Cycles<a class="headerlink" href="#cycles" title="Link to this heading">#</a></h2>
+<p>Lua supports 4 types of cycles:</p>
+<ul class="simple">
+<li><p>Two subtupes of for look:</p>
+<ul>
+<li><p>Numerical: <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">Name</span> <span class="pre">‘=’</span> <span class="pre">exp</span> <span class="pre">‘,’</span> <span class="pre">exp</span> <span class="pre">[‘,’</span> <span class="pre">exp]</span> <span class="pre">do</span> <span class="pre">block</span> <span class="pre">end</span></code>. Iterates over
+a set range of numbers.</p></li>
+<li><p>Generic: <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">namelist</span> <span class="pre">in</span> <span class="pre">explist</span> <span class="pre">do</span> <span class="pre">block</span> <span class="pre">end</span></code>. Iterates over functions,
+called iterators.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">exp</span> <span class="pre">do</span> <span class="pre">block</span> <span class="pre">end</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repeat</span> <span class="pre">block</span> <span class="pre">until</span> <span class="pre">exp</span></code>. Repeats the <code class="docutils literal notranslate"><span class="pre">block</span></code> until <code class="docutils literal notranslate"><span class="pre">exp</span></code> is correct.</p></li>
+</ul>
+<section id="for">
+<h3>For<a class="headerlink" href="#for" title="Link to this heading">#</a></h3>
 <p>There are two classical loops in lua: <code class="docutils literal notranslate"><span class="pre">for</span></code> and <code class="docutils literal notranslate"><span class="pre">while</span></code>.</p>
 <hr class="docutils" />
-<p>The following cell provides an option to define a for loop that iterates over the index:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<p>The following cell provides an option to define a for loop that iterates over the
+index:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">for</span><span class="w"> </span><span class="nv">index</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nv">index</span><span class="p">)</span>
 <span class="kr">end</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1
 2
 3
 4
 5
 </pre></div>
 </div>
-</div>
-</div>
-<p>There is another option for the  <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. The syntax <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">&lt;variables&gt;</span> <span class="pre">in</span> <span class="pre">&lt;iterator</span> <span class="pre">triplet&gt;</span></code> could be used. The returns the objects at each iteration, which would be assiged to the <code class="docutils literal notranslate"><span class="pre">variables</span></code>.</p>
-<p>The following cell demonstrates this kind of syntax using the <code class="docutils literal notranslate"><span class="pre">ipairs</span></code> function, which returns the iterator triplet that iterates over the sequence stored in the table:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<!-- md-runner-output:end -->
+<p>There is another option for the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. The syntax<br />
+<code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">&lt;variables&gt;</span> <span class="pre">in</span> <span class="pre">&lt;iterator</span> <span class="pre">triplet&gt;</span></code> could be used. The returns the objects
+at each iteration, which would be assiged to the <code class="docutils literal notranslate"><span class="pre">variables</span></code>.</p>
+<p>The following cell demonstrates this kind of syntax using the <code class="docutils literal notranslate"><span class="pre">ipairs</span></code> function,
+which returns the iterator triplet that iterates over the sequence stored in the
+table:</p>
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kr">for</span><span class="w"> </span><span class="nv">index</span><span class="p">,</span><span class="w"> </span><span class="nv">val</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">({</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">key</span><span class="o">=</span><span class="nv">value</span><span class="p">})</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nv">index</span><span class="p">,</span><span class="w"> </span><span class="nv">val</span><span class="p">)</span>
 <span class="kr">end</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1 20
-2 30
-3 2
-4 1
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1	20
+2	30
+3	2
+4	1
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
 <p>The syntax of the while loop is really straight:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
 <div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 <span class="kr">while</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="kr">do</span>
 <span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="nv">i</span><span class="p">)</span>
@@ -867,16 +894,15 @@ document.write(`
 <span class="kr">end</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
+<!-- md-runner-output:start -->
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1
 2
 3
 4
 </pre></div>
 </div>
-</div>
-</div>
+<!-- md-runner-output:end -->
+</section>
 </section>
 </section>
 
@@ -889,16 +915,16 @@ document.write(`
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "xlua"
+            mode: "python"
         },
         kernelOptions: {
-            name: "xlua",
+            name: "python3",
             path: "./other/lua"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'xlua'</script>
+    <script>kernelName = 'python3'</script>
 
                 </article>
               
@@ -945,7 +971,10 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if">If</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loops">Loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cycles">Cycles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for">For</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
