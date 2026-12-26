@@ -101,3 +101,64 @@ print(out)
 
 ```
 <!-- md-runner-output:end -->
+
+## Closures
+
+**Closure** is a function together with local variables it captures from its
+enclosing lexical scope.
+
+This means that a function defined within a local scope will use the values of
+variables, even after the scope has closed.
+
+Closures are not a unique feature of Lua; for example Python supports them, too.
+
+---
+
+Consider the simpliest possible example of the closure:
+
+```lua
+do
+    local value = 10
+    function closure()
+        value = value + 1
+        print(value)
+    end
+end
+```
+
+The local variable `value` is defined in a separate scope. The `closure` is also
+lexicaly defined inside this scope, but as the `local` keyword is not specified,
+the closure is defined in the global scope.
+
+The following code shows that attempt to access to the `value` will fail:
+
+```lua
+print(value)
+```
+
+<!-- md-runner-output:start -->
+```text
+nil
+
+```
+<!-- md-runner-output:end -->
+
+However, the `closure` function is behaves as specified because it still contains
+a reverence to that `value` defined in the same scope:
+
+```lua
+for i = 1, 5 do
+    closure()
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+11
+12
+13
+14
+15
+
+```
+<!-- md-runner-output:end -->
