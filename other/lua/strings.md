@@ -81,6 +81,13 @@ The list of possible specifiers:
 There is a special language for defining string patterns. It looks similar to
 regular expression syntax, but actually simpler and supports a smaller feature set.
 
+The following functions/methods support templates:
+
+- `string.find`: returns the position in the string.
+- `string.match`: returns the matteced pieces of the string.
+- `string.gsub`: replaces the matches in the string.
+- `string.gmatch`: retunrs functions that iterates over matches of the pattern.
+
 For more check the [6.5.1 - Patterns](https://www.lua.org/manual/5.5/manual.html#6.5.1) section of the documentation.
 
 ```lua
@@ -101,7 +108,6 @@ print(#indent)
 
 ```
 <!-- md-runner-output:end -->
-
 
 
 ```lua
