@@ -84,43 +84,27 @@ regular expression syntax, but actually simpler and supports a smaller feature s
 The following functions/methods support templates:
 
 - `string.find`: returns the position in the string.
-- `string.match`: returns the matteced pieces of the string.
+- `string.match`: returns the matched pieces of the string.
 - `string.gsub`: replaces the matches in the string.
 - `string.gmatch`: retunrs functions that iterates over matches of the pattern.
 
 For more check the [6.5.1 - Patterns](https://www.lua.org/manual/5.5/manual.html#6.5.1) section of the documentation.
 
-```lua
-str = [[
-    indent1
-        indent2
-    indent1
-        imdent2
-]]
+The basic patterns:
 
-indent = str:match("[ \t]+")
-print(#indent)
-```
-
-<!-- md-runner-output:start -->
-```text
-4
-
-```
-<!-- md-runner-output:end -->
-
-
-```lua
-indent = str:match("\n([ \t]+)")
-print(#indent)
-```
-
-<!-- md-runner-output:start -->
-```text
-8
-
-```
-<!-- md-runner-output:end -->
+| Pattern | Description                        |
+| ------- | ---------------------------------- |
+| `.`     | All characters                     |
+| `%a`    | Letters                            |
+| `%c`    | Control characters                 |
+| `%d`    | Digits                             |
+| `%g`    | Printable characters except spaces |
+| `%l`    | Lower-case letters                 |
+| `%p`    | Punctuation characters             |
+| `%s`    | Space characters                   |
+| `%u`    | Upper-case letters                 |
+| `%w`    | Alphanumeric characters            |
+| `%x`    | Hexadecimal digits                 |
 
 ## Substrings and indexing
 
