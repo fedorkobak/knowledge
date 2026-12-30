@@ -106,6 +106,35 @@ The basic patterns:
 | `%w`    | Alphanumeric characters            |
 | `%x`    | Hexadecimal digits                 |
 
+### Escape character `%`
+
+In lua patterns, the `%` character plays the role of an escape character. Any
+character written after `%` changes its meaning within the pattern.
+
+---
+
+Consider the example of extracting all numbers follwed by the symbol `%` and
+closed by the symbol `.`.
+
+As both symbols have a special mening, to correct interpretation they have to be
+escaped by the `%` symbol in the pattern:
+
+```lua
+str = 'value1 100%. value2 90%. value3 110%.'
+for i in str:gmatch('%d+%%%.') do
+    print(i)
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+100%.
+90%.
+110%.
+
+```
+<!-- md-runner-output:end -->
+
 ## Substrings and indexing
 
 The typical `[]` operator doesn't work for Lua strings. The unified method is to
