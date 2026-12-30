@@ -207,8 +207,10 @@ cannot be accessed in the function body as it was not defined.
 
 Metatables allow you to define how a table behaves in specific cases.
 
-You can define a special table where defined the methods with special names
-which determine the behaviour of the tableale. The basic special methods:
+You can create a special table that defines the methods with dedicated names
+which determine the table's behaviour.
+
+The basic special methods:
 
 | Metamethod   | Triggered by                         |
 | ------------ | ------------------------------------ |
