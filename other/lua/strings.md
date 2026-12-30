@@ -90,7 +90,11 @@ The following functions/methods support templates:
 
 For more check the [6.5.1 - Patterns](https://www.lua.org/manual/5.5/manual.html#6.5.1) section of the documentation.
 
-The basic patterns:
+### Character classes
+
+A character class is a section of the pattern that defines a group of symbols.
+
+The character classes are:
 
 | Pattern | Description                        |
 | ------- | ---------------------------------- |
@@ -105,6 +109,9 @@ The basic patterns:
 | `%u`    | Upper-case letters                 |
 | `%w`    | Alphanumeric characters            |
 | `%x`    | Hexadecimal digits                 |
+
+Custom character classes could be defined by counting characters and other
+character classes inside square brackets.
 
 ### Escape character `%`
 
