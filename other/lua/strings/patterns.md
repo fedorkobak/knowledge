@@ -1,3 +1,16 @@
+<!-- md-runner
+{
+  "executors": {
+    "lua": {
+      "module": "md_runner.executors.lua",
+      "params": {
+        "lua": "lua"
+      }
+    }
+  }
+}
+-->
+
 # Patterns
 
 Lua offers its own language for patterns. Although it is highly inspired by the
@@ -8,7 +21,7 @@ and more minimalist, which corresponds to the sprit of Lua.
 
 A character class is a section of the pattern that defines a group of symbols.
 
-The character classes are:
+Built-in character classes are:
 
 | Pattern | Description                        |
 | ------- | ---------------------------------- |
@@ -26,6 +39,35 @@ The character classes are:
 
 Custom character classes could be defined by counting characters and other
 character classes inside square brackets.
+
+There usage of the uppercase symbols in built-in character classes means the
+complement of the corresponding class (all symbols that are not present in
+the class).
+
+---
+
+The following example shows how to extract all substrings that have not numbers
+characters (`%D` complement to the digits), exept 5.
+
+```lua
+pattern = '%-([%D5]+)%-'
+str = '-hello-12345-5555-'
+
+for s in str:gmatch(pattern) do
+    print(s)
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+hello
+5555
+
+```
+<!-- md-runner-output:end -->
+
+This condition is satisfied through creating a custom character class that adds
+the symbol `5` to `%D`.
 
 ## Escape character `%`
 
