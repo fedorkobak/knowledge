@@ -163,3 +163,42 @@ w!o,r;d
 
 ```
 <!-- md-runner-output:end -->
+
+## Captures
+
+The **captures** allow you to specify in patterns sections that corresond to some
+sections of the subject strings.
+
+The `string.match` and string `string.gmatch` functions would return multiple
+values output. Each returned value corresponds to a capture in the pattern.
+
+Also capture can be referenced within the pattern itself to match a subsequent
+occurence of the same sequence of the characters in the subject string.
+
+In `string.gsub`, captures can be referenced within the replacement string. Each
+capture reference is replaced with the substring mached by the corresponding capture.
+
+---
+
+The following example shows how the fields of a Markdown table can be parced,
+with each position between the `|` delimiters being capturated:
+
+```lua
+str = [[
+|Minsk|Belarus|2M|
+|Moskow|Russia|15M|
+]]
+
+lines = str:gmatch('|([^|]+)|([^|]+)|([^|]+)|\n')
+for city, country, population in lines do
+    print(city, country, population)
+end
+```
+
+<!-- md-runner-output:start -->
+```text
+Minsk	Belarus	2M
+Moskow	Russia	15M
+
+```
+<!-- md-runner-output:end -->

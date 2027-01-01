@@ -94,6 +94,10 @@ set characters.
 **Magic charcters**: characters that have special meaning in the Lua patterns
 include: *`( ) . % + - * ? [ ] ^ $`*.
 
+**Captures** are a sections of the pattern enclosed with parenteses `()`. Captures
+allow to yank and reuse substrings of the subject string that match the
+corresponding section of the pattern.
+
 For more check:
 
 - The [6.5.1 - Patterns](https://www.lua.org/manual/5.5/manual.html#6.5.1) section of the documentation.
