@@ -38,7 +38,8 @@ Built-in character classes are:
 | `%x`    | Hexadecimal digits                 |
 
 Custom character classes could be defined by counting characters and other
-character classes inside square brackets.
+character classes inside square brackets. A character class defined in this
+way is called a *char-set*.
 
 There usage of the uppercase symbols in built-in character classes means the
 complement of the corresponding class (all symbols that are not present in
