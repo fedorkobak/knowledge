@@ -88,6 +88,12 @@ The following functions/methods support templates:
 - `string.gsub`: replaces the matches in the string.
 - `string.gmatch`: retunrs functions that iterates over matches of the pattern.
 
+**Character classes**: is a special exprssions in the template that define some
+set characters.
+
+**Magic charcters**: characters that have special meaning in the Lua patterns
+include: *`( ) . % + - * ? [ ] ^ $`*.
+
 For more check:
 
 - The [6.5.1 - Patterns](https://www.lua.org/manual/5.5/manual.html#6.5.1) section of the documentation.
