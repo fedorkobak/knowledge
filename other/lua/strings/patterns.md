@@ -134,3 +134,32 @@ word word: word word word	5
 
 The first `gsub` replaces each letter with `word`, while the second uses the `+`
 modifier ot match one or more conscutive letters.
+
+## Frontier
+
+The frontier pattern matches an empty string (i.e. the position between
+characters), where the previous symbol matches a specified char-set, but the
+previous symbol does not.
+
+The fronttier pattern is defined as follows: `%f[<char set>]`. This matches the
+places in the string where the first symbol corresponds to the `<char set>` and
+the second does not.
+
+---
+
+The following example shows the usage of the `%f[%d]` to detect the first place
+where previous character is not digit and the next is:
+
+```lua
+str = 'w!o,r;d123'
+
+ans = str:match('^.+%f[%d]')
+print(ans)
+```
+
+<!-- md-runner-output:start -->
+```text
+w!o,r;d
+
+```
+<!-- md-runner-output:end -->
