@@ -99,3 +99,38 @@ end
 ```
 <!-- md-runner-output:end -->
 
+## Modifiers
+
+Modifiers specify how many times the preceding character class can occur in the
+string being searched.
+
+The table of the lua modifiers:
+
+| Modifier | Number of occurrences | Matching behavior |
+|---|---|---|
+| `+` | One or more | Greedy |
+| `*` | Zero or more | Greedy |
+| `-` | Zero or more | Non-greedy |
+| `?` | Zero or one | Greedy |
+
+---
+
+Consider the example that explains the idea of modifiers:
+
+```lua
+str = 'the pattern: to be processed'
+
+print(str:gsub('%a', 'word'))
+print(str:gsub('%a+', 'word'))
+```
+
+<!-- md-runner-output:start -->
+```text
+wordwordword wordwordwordwordwordwordword: wordword wordword wordwordwordwordwordwordwordwordword	23
+word word: word word word	5
+
+```
+<!-- md-runner-output:end -->
+
+The first `gsub` replaces each letter with `word`, while the second uses the `+`
+modifier ot match one or more conscutive letters.
