@@ -97,7 +97,6 @@ table: 0x57a128cadda0
 ```
 <!-- md-runner-output:end -->
 
-
 ## Methods
 
 There is no such thing as a 'method' in lua. However, you can store functions in
@@ -236,9 +235,11 @@ The basic special methods:
 Use the `setmetatable(<arbitray_table>, <metatable>)` function to inherit the
 special methods from the `metatable` to the `arbitrary_table`.
 
+Check description in the [corresponding section](www.lua.org/manual/5.5/manual.html#2.4) of the official documentation.
+
 ---
 
-The following cell defines the `mt` metatable, which redfines the table's
+The following cell defines the `mt` metatable, which redefines the table's
 indexing logic.
 
 ```lua
