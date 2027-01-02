@@ -202,14 +202,20 @@ the self is nil
 Even though the function was called with the `:` operator, the `self` argument
 cannot be accessed in the function body as it was not defined.
 
-## Meta tables
+## Metatables/metamethods
 
-Metatables allow you to define how a table behaves in specific cases.
+Metatables allow you to define how a table behaves under sertain events: how
+table would behave if some operator applied to it or some standard functions
+expect object to have metatable.
 
 You can create a special table that defines the methods with dedicated names
 which determine the table's behaviour.
 
-The basic special methods:
+Use the `setmetatable(<arbitray_table>, <metatable>)` function to attach `<metatable>`
+to the `<arbitrary_table>`. After that the `<arbitrary_table>` would behave according
+to the rules specified in the `<metatable>`.
+
+The basic metamethods:
 
 | Metamethod   | Triggered by                         |
 | ------------ | ------------------------------------ |
@@ -232,42 +238,74 @@ The basic special methods:
 | `__pairs`    | `pairs(a)`                           |
 | `__ipairs`   | `ipairs(a)` (Lua 5.2 only)           |
 
-Use the `setmetatable(<arbitray_table>, <metatable>)` function to inherit the
-special methods from the `metatable` to the `arbitrary_table`.
+Check description in the [corresponding section](https://www.lua.org/manual/5.5/manual.html#2.4) of the official documentation.
 
-Check description in the [corresponding section](www.lua.org/manual/5.5/manual.html#2.4) of the official documentation.
+**Note** a metatable is not equivalent to a *class* in typical object-oriented
+programming languages. A table with an attached metatable does not automatically
+inherit the fields defined in that metatable. The metatable is a separate table
+that can be accessed using the **`getmetable`** function.
 
 ---
 
-The following cell defines the `mt` metatable, which redefines the table's
-indexing logic.
+Consider the basic properties of the metatable by simple example. The following
+code defines the table which have `__tostring` metamethod defined in it:
 
 ```lua
 mt = {}
 
-function mt:__index(i)
-    if i <= #self and i > 0 then
-        return self[i]
-    else
-        return 'no such element'
-    end
+function mt:__tostring(i)
+    return 'hello'
 end
 ```
 
-Setting the `mt` as metatable for the new `table1`.
+Setting the `mt` as metatable for the new `table1`:
 
 ```lua
 table1 = setmetatable({ 10, 20, 30 }, mt)
-print(table1[1])
-print(table1[40])
+print(table1)
 ```
 
 <!-- md-runner-output:start -->
 ```text
-10
-no such element
+hello
 
 ```
 <!-- md-runner-output:end -->
 
-As the result `table1` indexing logic behaves like specified in the `mt`.
+The text representation of the `table1` corresponds to the behaviour defined in
+it's metatable.
+
+Although table don't have corresponding method:
+
+```lua
+table1:__tostring()
+```
+
+<!-- md-runner-output:start -->
+```text
+[string "<md-runner>"]:1: attempt to call a nil value (method '__tostring')
+stack traceback:
+	[string "<md-runner>"]:1: in main chunk
+	[C]: in global 'xpcall'
+	(command line):37: in main chunk
+	[C]: in ?
+
+[error]
+lua execution exited with status 1
+```
+<!-- md-runner-output:end -->
+
+It can be accessed by obtaining the object's metatable and makind a direct call
+to it:
+
+```lua
+val = getmetatable(table1):__tostring()
+print(val)
+```
+
+<!-- md-runner-output:start -->
+```text
+hello
+
+```
+<!-- md-runner-output:end -->
